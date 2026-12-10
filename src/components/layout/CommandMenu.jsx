@@ -5,7 +5,7 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  Download,
+  Eye,
   FileText,
   Home,
   Layers,
@@ -18,7 +18,7 @@ import { profile } from '../../data/profile';
 import { projects } from '../../data/projects';
 import { getResumeDownloads } from '../../data/resumeFiles';
 
-export function CommandMenu({ open, onClose, isDark, onToggleTheme }) {
+export function CommandMenu({ open, onClose, isDark, onToggleTheme, onOpenResume }) {
   const navigate = useNavigate();
   const inputRef = useRef(null);
   const [query, setQuery] = useState('');
@@ -82,20 +82,25 @@ export function CommandMenu({ open, onClose, isDark, onToggleTheme }) {
           }
         },
       },
+      ...(resumeFiles.length > 0
+        ? [
+            {
+              id: 'preview-resume',
+              group: 'Actions',
+              label: 'Preview Resume (Mini-View)',
+              hint: 'Modal',
+              icon: Eye,
+              action: () => onOpenResume(),
+            },
+          ]
+        : []),
       ...resumeFiles.map((file) => ({
-        id: `download-${file.downloadName}`,
+        id: `open-${file.downloadName}`,
         group: 'Actions',
-        label: file.label,
-        hint: 'PDF',
-        icon: Download,
-        action: () => {
-          const link = document.createElement('a');
-          link.href = file.url;
-          link.download = file.downloadName;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-        },
+        label: `Open ${file.label}`,
+        hint: 'New Tab',
+        icon: ArrowUpRight,
+        action: () => window.open(file.url, '_blank', 'noopener,noreferrer'),
       })),
       {
         id: 'github',
@@ -118,7 +123,7 @@ export function CommandMenu({ open, onClose, isDark, onToggleTheme }) {
     ];
 
     return [...navItems, ...projectItems, ...actionItems];
-  }, [navigate, resumeFiles, copiedEmail, isDark, onToggleTheme]);
+  }, [navigate, resumeFiles, copiedEmail, isDark, onToggleTheme, onOpenResume]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

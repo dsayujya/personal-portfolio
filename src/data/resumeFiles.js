@@ -12,17 +12,17 @@ export function getResumeDownloads() {
     const fileName = filePath.split('/').pop() || 'resume.pdf';
     const upper = fileName.toUpperCase();
 
-    let label = 'Download Resume';
+    let label = 'Resume';
     let downloadName = fileName;
     let priority = 2;
 
     if (entries.length > 1) {
       if (upper.includes('SDE')) {
-        label = 'Download SDE Resume';
+        label = 'SDE Resume';
         downloadName = 'Sayujya_Deshpande_SDE_Resume.pdf';
         priority = 0;
       } else if (upper.includes('AIML') || upper.includes('ML')) {
-        label = 'Download AI/ML Resume';
+        label = 'AI/ML Resume';
         downloadName = 'Sayujya_Deshpande_AIML_Resume.pdf';
         priority = 1;
       }

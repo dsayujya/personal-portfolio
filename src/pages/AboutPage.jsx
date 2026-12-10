@@ -1,7 +1,8 @@
-import { ArrowUpRight, Download } from 'lucide-react';
+import { ArrowUpRight, Eye } from 'lucide-react';
 import { profile } from '../data/profile';
 import { resume } from '../data/resume';
 import { getResumeDownloads } from '../data/resumeFiles';
+import { useUI } from '../context/UIContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { Tag } from '../components/ui/Tag';
 import { ButtonLink } from '../components/ui/ButtonLink';
@@ -14,6 +15,8 @@ export function AboutPage() {
   );
 
   const resumeFiles = getResumeDownloads();
+  const primaryResume = resumeFiles[0];
+  const { openResume } = useUI();
 
   return (
     <div className="print-container mx-auto max-w-[var(--container-max)] px-5 pt-14 pb-24 sm:px-8 sm:pt-20 sm:pb-28">
@@ -36,21 +39,34 @@ export function AboutPage() {
           </div>
 
           <div className="no-print flex flex-wrap items-center gap-2.5">
-            {resumeFiles.map((file, idx) => (
-              <ButtonLink
-                key={file.downloadName}
-                href={file.url}
-                download={file.downloadName}
-                variant={idx === 0 ? 'primary' : 'secondary'}
-                className="group"
-              >
-                <Download
-                  className="h-4 w-4 transition-transform duration-150 group-hover:translate-y-0.5"
-                  strokeWidth={1.75}
-                />
-                <span>{file.label}</span>
-              </ButtonLink>
-            ))}
+            {primaryResume && (
+              <>
+                <ButtonLink
+                  onClick={() => openResume()}
+                  variant="primary"
+                  className="group"
+                >
+                  <Eye
+                    className="h-4 w-4 transition-transform duration-150 group-hover:scale-110"
+                    strokeWidth={1.75}
+                  />
+                  <span>Preview Resume</span>
+                </ButtonLink>
+
+                <ButtonLink
+                  href={primaryResume.url}
+                  external
+                  variant="secondary"
+                  className="group"
+                >
+                  <span>Open in New Tab</span>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 text-ink-secondary transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    strokeWidth={1.75}
+                  />
+                </ButtonLink>
+              </>
+            )}
             <ButtonLink href={`mailto:${profile.email}`} variant="secondary" className="group">
               <span>Email</span>
               <ArrowUpRight
