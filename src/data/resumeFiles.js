@@ -23,7 +23,7 @@ export function getResumeDownloads() {
         priority = 0;
       } else if (upper.includes('AIML') || upper.includes('ML')) {
         label = 'AI/ML Resume';
-        downloadName = 'Sayujya_Deshpande_AIML_Resume.pdf';
+        downloadName = 'AIML_Sayujya_Deshpande_Resume.pdf';
         priority = 1;
       }
     }
