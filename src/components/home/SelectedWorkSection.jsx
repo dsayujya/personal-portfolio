@@ -3,6 +3,8 @@ import { Reveal } from '../ui/Reveal';
 import { ProjectCard } from './ProjectCard';
 
 export function SelectedWorkSection() {
+  const [featuredProject, ...secondaryProjects] = projects;
+
   return (
     <section
       id="work"
@@ -30,11 +32,21 @@ export function SelectedWorkSection() {
         </Reveal>
 
         <div className="mt-8 space-y-6">
-          {projects.map((project, idx) => (
-            <Reveal key={project.slug} delay={idx * 90} y={20}>
-              <ProjectCard project={project} />
+          {featuredProject && (
+            <Reveal y={18}>
+              <ProjectCard project={featuredProject} featured />
             </Reveal>
-          ))}
+          )}
+
+          {secondaryProjects.length > 0 && (
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {secondaryProjects.map((project, idx) => (
+                <Reveal key={project.slug} delay={(idx + 1) * 90} y={20} className="h-full">
+                  <ProjectCard project={project} />
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

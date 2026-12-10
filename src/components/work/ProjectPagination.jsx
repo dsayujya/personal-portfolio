@@ -10,7 +10,7 @@ export function ProjectPagination({ prev, next }) {
       {prev ? (
         <Link
           to={`/work/${prev.slug}`}
-          className="group flex flex-col justify-between rounded-xl border border-white/75 bg-white/75 p-6 shadow-sm backdrop-blur-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-white hover:bg-white/90 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="group flex flex-col justify-between rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] p-6 shadow-sm backdrop-blur-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-border-strong hover:bg-[var(--card-bg-hover)] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-ink-secondary">
             <ArrowLeft
@@ -30,7 +30,7 @@ export function ProjectPagination({ prev, next }) {
       {next ? (
         <Link
           to={`/work/${next.slug}`}
-          className="group flex flex-col justify-between rounded-xl border border-white/75 bg-white/75 p-6 text-left shadow-sm backdrop-blur-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-white hover:bg-white/90 hover:shadow-md sm:text-right focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="group flex flex-col justify-between rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] p-6 text-left shadow-sm backdrop-blur-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-border-strong hover:bg-[var(--card-bg-hover)] hover:shadow-md sm:text-right focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-ink-secondary sm:justify-end">
             Next Case Study

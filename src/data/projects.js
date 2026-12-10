@@ -23,6 +23,13 @@ export const projects = [
     diagramId: 'smartcook',
     diagramCaption:
       'Flutter client uploads compressed grocery photos to FastAPI; cascading Gemini Flash vision feeds synonym normalization and a top-150 PostgreSQL candidate pre-filter before dual-mode scoring.',
+    snippet: {
+      label: 'Dual-Mode Ranking Formula',
+      language: 'text',
+      code: `-- Evaluated over top-150 SQL pre-filtered candidates (<0.2s candidate fetch)
+Ready-to-Cook:       0.30 * BasketCoverage + 0.70 * CorePrecision - 1.50 * MissingCorePenalty
+Basket Maximization: 0.55 * BasketCoverage + 0.45 * CorePrecision - 1.00 * MissingCorePenalty`,
+    },
     sections: {
       context: [
         'Cooking with ingredients already on hand fails in traditional recipe apps when manual entry is tedious, regional ingredient names vary, and slow database ORM joins scan thousands of recipes per request.',
@@ -95,6 +102,21 @@ export const projects = [
     diagramId: 'propquery',
     diagramCaption:
       'React + Axios JWT client routes through FastAPI endpoints into Service and Repository layers, running raw SQLAlchemy text() CTE reports and covering-index queries against PostgreSQL.',
+    snippet: {
+      label: 'Covering Index & Revenue Aggregation (PostgreSQL)',
+      language: 'sql',
+      code: `CREATE INDEX ix_payments_covering
+  ON payments (status, payment_date, amount);
+
+SELECT
+  TO_CHAR(payment_date, 'YYYY-MM') AS revenue_month,
+  SUM(amount) AS total_revenue,
+  COUNT(id) AS payment_count
+FROM payments
+WHERE status = 'completed'
+GROUP BY TO_CHAR(payment_date, 'YYYY-MM')
+ORDER BY revenue_month DESC;`,
+    },
     sections: {
       context: [
         'Operational dashboards frequently suffer from two anti-patterns: leaking raw database queries into HTTP handlers and pulling thousands of rows into Python memory for simple aggregations.',
@@ -167,6 +189,14 @@ export const projects = [
     diagramId: 'skillup',
     diagramCaption:
       'React multi-role dashboards query Express REST APIs; an in-process @xenova/transformers ONNX singleton encodes user career goals into 384-dim Float32Arrays for sub-50ms cosine search.',
+    snippet: {
+      label: 'Local ONNX Embedding Singleton (Node.js)',
+      language: 'js',
+      code: `// Singleton pipeline cached in RAM (Xenova/all-MiniLM-L6-v2, 384-dim)
+const extractor = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2');
+const output = await extractor(goalText, { pooling: 'mean', normalize: true });
+// Normalized Float32Array enables <50ms in-memory cosine dot-product retrieval`,
+    },
     sections: {
       context: [
         'Keyword-only course search fails when learners describe career goals in plain language ("I want to build websites" vs. "HTML & CSS Fundamentals") rather than exact syllabus tags.',

@@ -4,6 +4,15 @@
     margin: 0.6in 0.65in;
   }
 
+  :root,
+  :root.dark {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --ink-primary: #1c1917;
+    --ink-secondary: #57534e;
+    --border: #e4ddd3;
+  }
+
   html,
   body {
     background: #ffffff !important;

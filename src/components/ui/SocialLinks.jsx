@@ -69,7 +69,7 @@ export function SocialLinks({ variant = 'icons', className = '' }) {
             aria-label={ariaLabel}
             target={external ? '_blank' : undefined}
             rel={external ? 'noreferrer noopener' : undefined}
-            className="group inline-flex items-center gap-2 rounded-lg border border-white/60 bg-white/45 px-3 py-1.5 text-xs font-medium text-ink-secondary shadow-sm backdrop-blur-md transition-all duration-150 hover:-translate-y-px hover:border-white/90 hover:bg-white/80 hover:text-accent hover:shadow-md active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="group inline-flex items-center gap-2 rounded-lg border border-[var(--glass-border)] bg-[var(--glass-bg)] px-3 py-1.5 text-xs font-medium text-ink-secondary shadow-sm backdrop-blur-md transition-all duration-150 hover:-translate-y-px hover:bg-[var(--glass-bg-hover)] hover:text-accent hover:shadow-md active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <Icon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:scale-110" />
             <span>{label}</span>
@@ -89,7 +89,7 @@ export function SocialLinks({ variant = 'icons', className = '' }) {
           title={label}
           target={external ? '_blank' : undefined}
           rel={external ? 'noreferrer noopener' : undefined}
-          className="group inline-flex h-[42px] w-[42px] items-center justify-center rounded-lg border border-white/60 bg-white/45 text-ink-secondary shadow-sm backdrop-blur-md transition-all duration-150 hover:-translate-y-px hover:border-white/90 hover:bg-white/80 hover:text-accent hover:shadow-md active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="group inline-flex h-[42px] w-[42px] items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--glass-bg)] text-ink-secondary shadow-sm backdrop-blur-md transition-all duration-150 hover:-translate-y-px hover:bg-[var(--glass-bg-hover)] hover:text-accent hover:shadow-md active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <Icon className="h-[18px] w-[18px] transition-transform duration-150 group-hover:scale-110" />
         </a>

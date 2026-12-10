@@ -33,20 +33,19 @@ export function AboutSnippet() {
               ))}
             </div>
 
-            <ul className="max-w-[var(--prose-max)] space-y-2.5 border-t border-border pt-6">
-              {aboutSnippet.principles.map((principle) => (
+            <ol className="max-w-[var(--prose-max)] divide-y divide-border/80 border-y border-border/80">
+              {aboutSnippet.principles.map((principle, idx) => (
                 <li
                   key={principle}
-                  className="group flex items-start gap-3 text-sm leading-relaxed text-ink-primary"
+                  className="group flex items-baseline gap-4 py-3.5 text-sm leading-relaxed text-ink-primary"
                 >
-                  <span
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent transition-transform duration-150 group-hover:scale-150"
-                    aria-hidden="true"
-                  />
+                  <span className="font-mono text-xs font-medium text-accent transition-transform duration-150 group-hover:translate-x-0.5">
+                    0{idx + 1}
+                  </span>
                   <span>{principle}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
 
             <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
               <Link

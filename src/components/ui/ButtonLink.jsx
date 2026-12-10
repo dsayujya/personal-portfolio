@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 
 const variants = {
   primary:
-    'bg-ink-primary text-bg border border-ink-primary shadow-sm hover:-translate-y-px hover:shadow-md hover:bg-[#292524] hover:border-[#292524] active:translate-y-0',
+    'bg-ink-primary text-bg border border-ink-primary shadow-sm hover:-translate-y-px hover:shadow-md hover:opacity-90 active:translate-y-0',
   secondary:
-    'bg-white/45 backdrop-blur-md border border-white/60 shadow-sm text-ink-primary hover:-translate-y-px hover:shadow-md hover:bg-white/70 hover:border-white/85 active:translate-y-0',
+    'bg-[var(--glass-bg)] backdrop-blur-md border border-[var(--glass-border)] shadow-sm text-ink-primary hover:-translate-y-px hover:shadow-md hover:bg-[var(--glass-bg-hover)] active:translate-y-0',
   accent:
     'bg-accent text-white border border-accent shadow-sm hover:-translate-y-px hover:shadow-md hover:bg-accent-hover hover:border-accent-hover active:translate-y-0',
 };

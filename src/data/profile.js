@@ -16,10 +16,10 @@ export const profile = {
   },
   aboutSnippet: {
     eyebrow: 'About',
-    lead: 'Bridging clean full-stack architecture with practical intelligence.',
+    lead: 'Building dependable full-stack products backed by fast queries and applied ML.',
     paragraphs: [
-      'I am a B.Tech Computer Science and Engineering senior (minor in AI & Machine Learning, CGPA 8.63/10) building full-stack applications and data-driven systems in Python, Java, JavaScript, and SQL.',
-      'From designing normalized PostgreSQL schemas and FastAPI/Express REST services to integrating local ONNX sentence embeddings and Gemini Vision pipelines, I focus on fast queries, predictable architecture, and thoughtful UI execution.',
+      'I am a B.Tech Computer Science and Engineering senior at MGM JNEC (Minor in AI & Machine Learning, CGPA 8.63/10), building full-stack web apps, PostgreSQL-backed APIs, and applied ML systems across Python, Java, JavaScript, and SQL.',
+      'During my UI/UX Design internship at Wheeltrix, I worked closely with engineers across 12+ features—bridging user research in Figma with practical backend and frontend constraints.',
     ],
     principles: [
       'Push filtering and aggregation work down to indexed SQL before hydrating application memory.',
@@ -27,5 +27,5 @@ export const profile = {
       'Keep frontend interfaces fast, accessible, and cleanly separated from backend business rules.',
     ],
   },
-  footerNote: 'Designed & engineered statically with React, Vite, and CSS tokens.',
+  footerNote: 'Chh. Sambhajinagar, India · Built with React, Vite, and CSS tokens.',
 };

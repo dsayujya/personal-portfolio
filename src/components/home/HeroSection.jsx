@@ -19,7 +19,7 @@ export function HeroSection() {
       <div className="max-w-3xl">
         <div
           style={{ animationDelay: '0ms' }}
-          className="animate-hero-rise inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/45 px-3.5 py-1 text-xs font-medium text-ink-secondary shadow-sm backdrop-blur-md transition-all duration-150 hover:border-white/85 hover:bg-white/65"
+          className="animate-hero-rise inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg)] px-3.5 py-1 text-xs font-medium text-ink-secondary shadow-sm backdrop-blur-md transition-all duration-150 hover:bg-[var(--glass-bg-hover)]"
         >
           <span className="relative flex h-2 w-2 items-center justify-center" aria-hidden="true">
             <span className="animate-status-pulse absolute inline-flex h-full w-full rounded-full bg-accent" />

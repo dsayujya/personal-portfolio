@@ -39,7 +39,7 @@ export function Footer() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-white/60 bg-white/45 px-2 py-1 text-xs font-medium text-ink-secondary shadow-sm backdrop-blur-md transition-colors duration-150 hover:bg-white/70 hover:text-ink-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[var(--glass-border)] bg-[var(--glass-bg)] px-2 py-1 text-xs font-medium text-ink-secondary shadow-sm backdrop-blur-md transition-colors duration-150 hover:bg-[var(--glass-bg-hover)] hover:text-ink-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {copied ? (
                   <>
